@@ -1,4 +1,4 @@
-﻿# Luus Interiors
+# Luus Interiors
 
 A website concept for Luus Interiors, organized as a separate frontend and backend.
 
