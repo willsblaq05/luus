@@ -16,6 +16,8 @@ from .config import CORS_ORIGINS, LOG_LEVEL, UPLOAD_DIR
 from .db import engine
 from .routers import admin, auth, products, projects, testimonials, uploads
 
+VERCEL_FRONTEND_ORIGIN = "https://luus-frontend.vercel.app"
+
 logging.basicConfig(
     level=getattr(logging, LOG_LEVEL),
     format="%(asctime)s %(levelname)s %(name)s %(message)s",
@@ -44,7 +46,7 @@ app = FastAPI(
 
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=CORS_ORIGINS,
+    allow_origins=[*CORS_ORIGINS, VERCEL_FRONTEND_ORIGIN],
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],

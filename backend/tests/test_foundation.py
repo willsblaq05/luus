@@ -20,3 +20,18 @@ def test_validation_errors_do_not_echo_submitted_values():
     assert response.json()["detail"] == "Request validation failed"
     assert "sensitive-value" not in response.text
     assert response.json()["request_id"]
+
+
+def test_cors_allows_deployed_frontend_origin_with_credentials():
+    with TestClient(app) as client:
+        response = client.options(
+            "/api/auth/session",
+            headers={
+                "Origin": "https://luus-frontend.vercel.app",
+                "Access-Control-Request-Method": "POST",
+            },
+        )
+
+    assert response.status_code == 200
+    assert response.headers["access-control-allow-origin"] == "https://luus-frontend.vercel.app"
+    assert response.headers["access-control-allow-credentials"] == "true"
